@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใบสมัครผู้นำนักศึกษา | คณะบริหารธุรกิจ วิทยาเขตอีอีซี 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-900:#0F1338;
+  --navy-800:#171C4A;
+  --navy-700:#20265E;
+  --navy-600:#262C68;
+  --navy-100:#E7E8F3;
+  --navy-050:#F2F3FA;
+  --green-600:#04A868;
+  --green-500:#0FBE79;
+  --green-100:#DFF7EC;
+  --paper:#F7F8FC;
+  --ink:#181B2C;
+  --ink-soft:#565B76;
+  --line:#E1E3EF;
+  --white:#FFFFFF;
+  --radius:14px;
+  --shadow:0 10px 30px -12px rgba(15,19,56,0.18);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Sarabun',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+h1,h2,h3,.display{font-family:'Kanit',sans-serif;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+
+/* ---------- CI ratio bar : exact 60/40 navy/green split from brand spec ---------- */
+.ci-bar{display:flex;height:5px;width:100%;}
+.ci-bar span:first-child{width:60%;background:var(--navy-600);}
+.ci-bar span:last-child{width:40%;background:var(--green-500);}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(155deg,var(--navy-900) 0%,var(--navy-700) 65%,var(--navy-600) 100%);
+  color:var(--white);
+  padding:56px 24px 48px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-120px;top:-120px;
+  width:420px;height:420px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:280px;height:280px;
+  border-radius:50%;
+  border:1px solid rgba(15,190,121,0.18);
+}
+.hero-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:40px;position:relative;z-index:1;flex-wrap:wrap;}
+.seal-wrap{flex:0 0 auto;}
+.hero-text{flex:1 1 380px;min-width:280px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  padding:6px 14px;border-radius:999px;
+  font-size:13px;letter-spacing:.04em;color:var(--green-100);
+  margin-bottom:18px;
+}
+.group-pill{
+  background:var(--green-500);color:var(--navy-900);
+  font-weight:600;padding:2px 10px;border-radius:999px;font-size:12px;
+}
+.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;font-weight:700;letter-spacing:.01em;}
+.hero p{margin:0;color:rgba(255,255,255,0.72);font-size:15.5px;max-width:520px;}
+.hero-meta{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;}
+.hero-meta div{font-size:13px;color:rgba(255,255,255,0.55);}
+.hero-meta strong{display:block;color:var(--white);font-family:'Kanit',sans-serif;font-size:15px;font-weight:600;}
+
+/* ---------- Seal (signature element) ---------- */
+.seal{width:132px;height:132px;position:relative;}
+.seal svg{width:100%;height:100%;transition:transform .5s cubic-bezier(.34,1.56,.64,1);}
+.seal-ring{transition:stroke .4s ease;}
+.seal-fill{transition:opacity .4s ease;}
+.seal-check{transition:opacity .3s ease, transform .3s ease;transform-origin:center;}
+.seal.is-complete svg{transform:scale(1.06);}
+.seal-label{text-align:center;font-size:11.5px;margin-top:10px;color:rgba(255,255,255,0.6);letter-spacing:.03em;}
+.seal.is-complete + .seal-label{color:var(--green-100);}
+
+/* ---------- Layout ---------- */
+.layout{
+  max-width:1180px;margin:36px auto 80px;padding:0 24px;
+  display:grid;grid-template-columns:1fr 340px;gap:28px;
+  align-items:start;
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;}
+}
+
+/* ---------- Card / Section ---------- */
+.card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px 26px;
+  margin-bottom:22px;
+}
+.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;}
+.section-num{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green-600);
+  font-weight:600;
+}
+.section-head h2{font-size:19px;margin:0;font-weight:600;color:var(--navy-800);}
+.section-sub{color:var(--ink-soft);font-size:13.5px;margin:0 0 20px;}
+
+.field{margin-bottom:16px;}
+.field label{
+  display:block;font-size:13.5px;font-weight:600;color:var(--navy-700);
+  margin-bottom:6px;
+}
+.field label .req{color:#D6455D;margin-inline-start:2px;}
+.field label .opt{color:var(--ink-soft);font-weight:400;font-size:12px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 13px;border:1.4px solid var(--line);
+  border-radius:9px;font-family:'Sarabun',sans-serif;font-size:14.5px;
+  background:var(--navy-050);color:var(--ink);transition:border-color .15s, background .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--green-500);background:var(--white);
+}
+textarea{resize:vertical;min-height:110px;}
+.grid-3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:560px){.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+/* department groups */
+.dept-group{border-top:1px dashed var(--line);padding-top:18px;margin-top:18px;}
+.dept-group:first-child{border-top:none;padding-top:0;margin-top:0;}
+.dept-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;}
+.dept-title-row h3{font-size:15.5px;margin:0;color:var(--navy-800);font-weight:600;}
+.dept-hint{font-size:12px;color:var(--ink-soft);background:var(--navy-100);padding:3px 10px;border-radius:999px;}
+.member-row{
+  display:grid;grid-template-columns:2fr 1fr 0.9fr auto;gap:10px;align-items:center;margin-bottom:10px;
+}
+@media (max-width:560px){.member-row{grid-template-columns:1fr 1fr;}}
+.member-row input, .member-row select{margin:0;}
+.row-index{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);
+  width:20px;text-align:center;
+}
+.icon-btn{
+  border:none;background:none;cursor:pointer;width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;border-radius:8px;color:#B9455C;
+  transition:background .15s;
+}
+.icon-btn:hover{background:#FBE9EC;}
+.icon-btn:disabled{opacity:0.25;cursor:not-allowed;}
+.icon-btn:disabled:hover{background:none;}
+.add-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--green-100);color:var(--green-600);
+  border:1px dashed var(--green-500);
+  padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:600;
+  cursor:pointer;font-family:'Sarabun',sans-serif;
+}
+.add-btn:hover{background:#CFF3E1;}
+.add-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ---------- Sidebar summary ---------- */
+.sidebar{position:sticky;top:20px;}
+.summary-card{background:var(--navy-900);color:var(--white);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow);margin-bottom:18px;}
+.summary-card h3{font-size:15px;margin:0 0 4px;font-weight:600;}
+.summary-sub{font-size:12.5px;color:rgba(255,255,255,0.55);margin:0 0 18px;}
+.total-num{font-family:'IBM Plex Mono',monospace;font-size:38px;font-weight:600;color:var(--green-500);line-height:1;}
+.total-label{font-size:12px;color:rgba(255,255,255,0.55);margin-top:4px;}
+.tally-list{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px;}
+.tally-list li{font-size:12.5px;}
+.tally-top{display:flex;justify-content:space-between;margin-bottom:4px;color:rgba(255,255,255,0.75);}
+.tally-top .mono{color:var(--white);}
+.bar-track{height:5px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;}
+.bar-fill{height:100%;background:var(--green-500);border-radius:99px;transition:width .3s ease;}
+.bar-fill.short{background:#E7B24B;}
+
+.actions{display:flex;flex-direction:column;gap:10px;}
+.btn{
+  border:none;border-radius:10px;padding:13px 18px;font-size:14.5px;font-weight:600;
+  cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{transform:scale(0.98);}
+.btn-primary{background:var(--green-500);color:var(--navy-900);box-shadow:0 8px 20px -8px rgba(15,190,121,0.55);}
+.btn-primary:hover{background:var(--green-600);color:var(--white);}
+.btn-ghost{background:var(--white);color:var(--navy-700);border:1.4px solid var(--line);}
+.btn-ghost:hover{border-color:var(--navy-600);}
+.note-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12.5px;color:var(--ink-soft);}
+.note-card b{color:var(--navy-700);}
+
+.warn-banner{
+  background:#FFF6E8;border:1px solid #F3D8A0;color:#8A6116;
+  padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:16px;display:none;
+}
+.warn-banner.show{display:block;}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--navy-900);color:var(--white);padding:13px 22px;border-radius:10px;
+  font-size:14px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+footer{text-align:center;padding:30px 20px 50px;color:var(--ink-soft);font-size:12.5px;}
+footer b{color:var(--navy-700);}
+
+.char-count{text-align:right;font-size:11.5px;color:var(--ink-soft);margin-top:-8px;}
+
+.step-note{font-size:12px;color:var(--ink-soft);margin:0 0 12px;line-height:1.6;}
+.step-note b{color:var(--navy-700);}
+.btn-outline{background:var(--white);color:var(--green-600);border:1.4px solid var(--green-500);}
+.btn-outline:hover{background:var(--green-100);}
+
+/* ---------- Print-only summary document (used for "Save as PDF") ---------- */
+#printSummary{display:none;}
+@media print{
+  body *{visibility:hidden;}
+  #printSummary, #printSummary *{visibility:visible;}
+  #printSummary{
+    display:block;position:absolute;left:0;top:0;width:100%;
+    padding:20px;font-family:'Sarabun',sans-serif;color:#000;
+  }
+  #printSummary h1{font-size:20px;margin:0 0 4px;font-family:'Kanit',sans-serif;}
+  #printSummary h2{font-size:14px;margin:22px 0 8px;font-family:'Kanit',sans-serif;border-bottom:2px solid #262C68;padding-bottom:4px;color:#262C68;}
+  #printSummary .ps-meta{font-size:12px;color:#444;margin-bottom:12px;}
+  #printSummary table{width:100%;border-collapse:collapse;margin-bottom:10px;}
+  #printSummary th,#printSummary td{border:1px solid #ccc;padding:6px 8px;font-size:12px;text-align:left;}
+  #printSummary th{background:#F0F1F8;}
+  #printSummary .ps-policy{font-size:12.5px;white-space:pre-wrap;border:1px solid #ccc;padding:10px;border-radius:6px;}
+  #printSummary .ps-sign{margin-top:26px;font-size:12.5px;}
+}
+</style>
+</head>
+<body>
+
+<div class="ci-bar"><span></span><span></span></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="seal-wrap">
+        <div class="seal" id="seal">
+          <svg viewBox="0 0 120 120">
+            <circle class="seal-ring" cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+            <circle class="seal-fill" cx="60" cy="60" r="47" fill="rgba(15,190,121,0)" />
+            <path id="sealArcPath" d="M 60,14 A 46,46 0 1 1 59.9,14" fill="none"/>
+            <text font-family="IBM Plex Mono, monospace" font-size="6.6" letter-spacing="1.5" fill="rgba(255,255,255,0.55)">
+              <textPath href="#sealArcPath" startOffset="2%">PANYAPIWAT INSTITUTE OF MANAGEMENT • EEC 2569 •</textPath>
+            </text>
+            <g class="seal-check" style="opacity:0;transform:scale(.6);">
+              <path d="M42 61 L54 73 L79 47" stroke="#0F1338" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="seal-idle" style="opacity:1;">
+              <text x="60" y="66" text-anchor="middle" font-family="Kanit, sans-serif" font-size="15" font-weight="600" fill="rgba(255,255,255,0.85)">B</text>
+            </g>
+          </svg>
+        </div>
+        <div class="seal-label" id="sealLabel">รอกรอกข้อมูลให้ครบ</div>
+      </div>
+    </div>
+    <div class="hero-text">
+      <span class="eyebrow">Panyapiwat Institute of Management &nbsp;·&nbsp; คณะบริหารธุรกิจ วิทยาเขตอีอีซี &nbsp; <span class="group-pill">กลุ่ม B</span></span>
+      <h1>ใบสมัครผู้นำนักศึกษา</h1>
+      <p>แบบฟอร์มสมัครคณะกรรมการนักศึกษา สำหรับการเลือกตั้งคณะกรรมการนักศึกษา คณะบริหารธุรกิจ วิทยาเขตอีอีซี ประจำปีการศึกษา 2569 กรอกข้อมูลให้ครบถ้วน ระบบจะแสดงภาพรวมทีมของคุณแบบเรียลไทม์ทางด้านขวา</p>
+      <div class="hero-meta">
+        <div><strong>ปีการศึกษา 2569</strong>รอบการสมัคร</div>
+        <div><strong>กลุ่ม B</strong>สายการแข่งขัน</div>
+        <div><strong>ไม่ต่ำกว่า 10 คน</strong>ขนาดทีมทั้งหมด</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ================= FORM COLUMN ================= -->
+  <div>
+
+    <div class="warn-banner" id="warnBanner"></div>
+
+    <!-- SECTION 1 -->
+    <section class="card">
+      <div class="section-head"><span class="section-num">01</span><h2>ข้อมูลหัวหน้าพรรค</h2></div>
+      <p class="section-sub">ผู้รับผิดชอบหลักในการยื่นใบสมัคร และเป็นผู้ลงนามท้ายแบบฟอร์ม</p>
+
+      <div class="field">
+        <label>ชื่อ–สกุล (ภาษาไทย) <span class="req">*</span></label>
+        <input type="text" id="leaderName" placeholder="เช่น นายภาณุพงศ์ ใจดี" autocomplete="off">
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label>รหัสนักศึกษา <span class="req">*</span></label>
+          <input type="text" id="leaderId" placeholder="66xxxxxxxx">
+        </div>
+        <div class="field">
+          <label>ชั้นปีที่กำลังศึกษา <span class="req">*</span></label>
+          <select id="leaderYear">
+            <option value="">เลือกชั้นปี</option>
+            <option>ปี 1</option><option>ปี 2</option><option>ปี 3</option><option>ปี 4</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ผลการเรียนเฉลี่ย (GPA)</label>
+          <input type="number" id="leaderGpa" min="0" max="4" step="0.01" placeholder="0.00 – 4.00">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+          <input type="tel" id="leaderPhone" placeholder="08x-xxx-xxxx">
+        </div>
+        <div class="field">
+          <label>ชื่อพรรค / สโลแกน <span class="opt">(ไม่บังคับ)</span></label>
+          <input type="text" id="partyName" placeholder="เช่น พรรคก้าวหน้าบริหารธุรกิจ">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="card">
+      <div class="section-head"><span class="section-num">02</span><h2>ข้อมูลสมาชิกคณะกรรมการ</h2></div>
+      <p class="section-sub">เพิ่มหรือลดจำนวนสมาชิกในแต่ละฝ่ายได้ตามจำนวนที่กำหนด</p>
+      <div id="deptContainer"></div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="card">
+      <div class="section-head"><span class="section-num">03</span><h2>แนวคิด / นโยบายที่ต้องการพัฒนาคณะ</h2></div>
+      <p class="section-sub">สรุปแนวคิดหลักของทีมโดยย่อ ผู้ลงคะแนนจะเห็นข้อความนี้เป็นข้อมูลประกอบการตัดสินใจ</p>
+      <div class="field">
+        <textarea id="policy" maxlength="800" placeholder="เช่น มุ่งพัฒนากิจกรรมนักศึกษาให้เชื่อมโยงกับอุตสาหกรรมจริงในพื้นที่อีอีซี ผลักดันสวัสดิการ..."></textarea>
+      </div>
+      <div class="char-count"><span id="policyCount">0</span>/800 ตัวอักษร</div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="card">
+      <div class="section-head"><span class="section-num">04</span><h2>ลงชื่อรับรองใบสมัคร</h2></div>
+      <p class="section-sub">ชื่อจะดึงจากข้อมูลหัวหน้าพรรคในข้อ 1 โดยอัตโนมัติ</p>
+      <div class="grid-2">
+        <div class="field">
+          <label>ชื่อหัวหน้าพรรคผู้สมัคร</label>
+          <input type="text" id="signName" placeholder="จะแสดงอัตโนมัติเมื่อกรอกข้อ 1" disabled>
+        </div>
+        <div class="field">
+          <label>วันที่ยื่นใบสมัคร <span class="req">*</span></label>
+          <input type="date" id="signDate">
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="summary-card">
+      <h3>ภาพรวมทีมของคุณ</h3>
+      <p class="summary-sub">อัปเดตอัตโนมัติทุกครั้งที่คุณกรอกข้อมูล</p>
+      <div class="total-num mono" id="totalCount">0</div>
+      <div class="total-label">สมาชิกที่กรอกแล้ว (รวมหัวหน้าพรรค) — ขั้นต่ำ 10 คน</div>
+      <ul class="tally-list" id="tallyList"></ul>
+    </div>
+
+    <p class="step-note"><b>ขั้นตอนส่งใบสมัคร:</b> ① ดาวน์โหลด CSV → ② บันทึกเอกสารสรุปเป็น PDF → ③ กด "ส่งอีเมลสมัคร" แล้วแนบไฟล์ทั้งสองที่ดาวน์โหลดไว้ก่อนกดส่ง</p>
+    <div class="actions" style="margin-bottom:18px;">
+      <button class="btn btn-primary" id="downloadBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+        ① ดาวน์โหลดข้อมูล (CSV)
+      </button>
+      <button class="btn btn-outline" id="pdfBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></svg>
+        ② บันทึกเอกสารสรุป (PDF)
+      </button>
+      <button class="btn btn-ghost" id="emailBtn" style="border-color:var(--navy-600);color:var(--navy-700);">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+        ③ ส่งอีเมลสมัคร
+      </button>
+      <button class="btn btn-ghost" id="resetBtn">ล้างข้อมูลทั้งหมด</button>
+    </div>
+
+    <div class="note-card">
+      <b>หมายเหตุ:</b> เว็บนี้เป็นไฟล์ static บน GitHub Pages ไม่มีเซิร์ฟเวอร์อีเมลอยู่เบื้องหลัง ปุ่ม "ส่งอีเมลสมัคร" จะเปิดโปรแกรมอีเมลของคุณพร้อมกรอกผู้รับ (<b>pim.eec.ccds@gmail.com</b>) หัวข้อ และรายละเอียดทีมไว้ให้อัตโนมัติ แต่ไฟล์แนบ (CSV และ PDF) ต้องแนบเองหลังดาวน์โหลด เนื่องจากเบราว์เซอร์ไม่อนุญาตให้เว็บไซต์แนบไฟล์เข้าอีเมลโดยอัตโนมัติด้วยเหตุผลด้านความปลอดภัย
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <b>Panyapiwat Institute of Management</b> — สถาบันการจัดการปัญญาภิวัฒน์<br>
+  คณะบริหารธุรกิจ วิทยาเขตอีอีซี · การเลือกตั้งคณะกรรมการนักศึกษา ประจำปีการศึกษา 2569 · กลุ่ม B
+</footer>
+
+<div id="printSummary"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------------------------------------------------
+   CONFIG: departments in the committee structure
+--------------------------------------------------------- */
+const departments = [
+  { id:'vp',        title:'รองประธาน',                                  min:1, max:10, initial:1, hint:'1 คนขึ้นไป' },
+  { id:'sec',        title:'เลขาธิการ',                                  min:1, max:10, initial:1, hint:'1 คนขึ้นไป' },
+  { id:'treasurer',  title:'เหรัญญิก',                                   min:1, max:10, initial:1, hint:'1 คนขึ้นไป' },
+  { id:'activity',   title:'ฝ่ายกิจกรรมและพัฒนาศักยภาพ',                  min:2, max:10, initial:2, hint:'2 คนขึ้นไป' },
+  { id:'pr',         title:'ฝ่ายประชาสัมพันธ์และสื่อสารองค์กร',            min:2, max:10, initial:2, hint:'2 คนขึ้นไป' },
+  { id:'venue',      title:'ฝ่ายสถานที่และอุปกรณ์',                       min:2, max:10, initial:2, hint:'2 คนขึ้นไป' },
+  { id:'coord',      title:'ฝ่ายประสานงานและสวัสดิการนักศึกษา',            min:1, max:10, initial:1, hint:'1 คนขึ้นไป' },
+  { id:'support',    title:'ฝ่ายสนับสนุนเพิ่มเติม',                       min:0, max:10, initial:0, hint:'ถ้ามี' },
+];
+
+const yearOptions = ['ปี 1','ปี 2','ปี 3','ปี 4'];
+
+const deptContainer = document.getElementById('deptContainer');
+
+function makeRow(dept, idx){
+  const row = document.createElement('div');
+  row.className = 'member-row';
+  row.innerHTML = `
+    <span class="row-index mono">${idx}</span>
+    <input type="text" class="f-name" placeholder="ชื่อ–สกุล">
+    <input type="text" class="f-id" placeholder="รหัสนักศึกษา">
+    <select class="f-year"><option value="">ชั้นปี</option>${yearOptions.map(y=>`<option>${y}</option>`).join('')}</select>
+    <button type="button" class="icon-btn remove-btn" title="ลบสมาชิกคนนี้">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+    </button>
+  `;
+  return row;
+}
+
+function buildDeptGroup(dept){
+  const wrap = document.createElement('div');
+  wrap.className = 'dept-group';
+  wrap.dataset.dept = dept.id;
+  wrap.innerHTML = `
+    <div class="dept-title-row">
+      <h3>${dept.title}</h3>
+      <span class="dept-hint">${dept.hint}</span>
+    </div>
+    <div class="rows"></div>
+    <button type="button" class="add-btn" ${dept.min===dept.max ? 'style="display:none"' : ''}>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      เพิ่มสมาชิก
+    </button>
+  `;
+  const rowsBox = wrap.querySelector('.rows');
+  for(let i=0;i<dept.initial;i++){ rowsBox.appendChild(makeRow(dept, i+1)); }
+  refreshRemoveState(wrap, dept);
+
+  wrap.querySelector('.add-btn').addEventListener('click', ()=>{
+    const rows = rowsBox.querySelectorAll('.member-row');
+    if(rows.length >= dept.max) return;
+    rowsBox.appendChild(makeRow(dept, rows.length+1));
+    refreshRemoveState(wrap, dept);
+    updateAll();
+  });
+
+  rowsBox.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.remove-btn');
+    if(!btn) return;
+    const rows = rowsBox.querySelectorAll('.member-row');
+    if(rows.length <= dept.min) return;
+    btn.closest('.member-row').remove();
+    reindex(rowsBox);
+    refreshRemoveState(wrap, dept);
+    updateAll();
+  });
+
+  return wrap;
+}
+
+function reindex(rowsBox){
+  rowsBox.querySelectorAll('.member-row').forEach((row,i)=>{
+    row.querySelector('.row-index').textContent = i+1;
+  });
+}
+
+function refreshRemoveState(wrap, dept){
+  const rows = wrap.querySelectorAll('.member-row');
+  const atMin = rows.length <= dept.min;
+  rows.forEach(r=> r.querySelector('.remove-btn').disabled = atMin);
+  const addBtn = wrap.querySelector('.add-btn');
+  if(addBtn) addBtn.disabled = rows.length >= dept.max;
+}
+
+departments.forEach(d => deptContainer.appendChild(buildDeptGroup(d)));
+
+/* ---------------------------------------------------------
+   LIVE SUMMARY / SEAL / VALIDATION
+--------------------------------------------------------- */
+const tallyList = document.getElementById('tallyList');
+const totalCountEl = document.getElementById('totalCount');
+const seal = document.getElementById('seal');
+const sealLabel = document.getElementById('sealLabel');
+const sealCheck = seal.querySelector('.seal-check');
+const sealIdle = seal.querySelector('.seal-idle');
+const sealFill = seal.querySelector('.seal-fill');
+const sealRing = seal.querySelector('.seal-ring');
+
+function getDeptRows(deptId){
+  return [...document.querySelectorAll(`.dept-group[data-dept="${deptId}"] .member-row`)];
+}
+function rowData(row){
+  return {
+    name: row.querySelector('.f-name').value.trim(),
+    id: row.querySelector('.f-id').value.trim(),
+    year: row.querySelector('.f-year').value
+  };
+}
+
+function updateAll(){
+  // tally per department
+  tallyList.innerHTML = '';
+  let filledTotal = document.getElementById('leaderName').value.trim() ? 1 : 0;
+  let allMinsMet = true;
+
+  departments.forEach(dept=>{
+    const rows = getDeptRows(dept.id).map(rowData);
+    const filled = rows.filter(r=>r.name).length;
+    filledTotal += filled;
+    const met = filled >= dept.min;
+    if(!met) allMinsMet = false;
+    const pct = dept.min > 0 ? Math.min(100,(filled/dept.min)*100) : (filled>0?100:100);
+
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div class="tally-top"><span>${dept.title}</span><span class="mono">${filled}/${dept.min || '–'}</span></div>
+      <div class="bar-track"><div class="bar-fill ${met?'':'short'}" style="width:${pct}%"></div></div>
+    `;
+    tallyList.appendChild(li);
+  });
+
+  totalCountEl.textContent = filledTotal;
+  totalCountEl.style.color = filledTotal >= 10 ? 'var(--green-500)' : '#E7B24B';
+
+  // leader required check
+  const leaderOk = document.getElementById('leaderName').value.trim()
+                 && document.getElementById('leaderId').value.trim()
+                 && document.getElementById('leaderYear').value
+                 && document.getElementById('leaderPhone').value.trim()
+                 && document.getElementById('signDate').value;
+
+  const complete = leaderOk && allMinsMet;
+  seal.classList.toggle('is-complete', complete);
+  sealCheck.style.opacity = complete ? 1 : 0;
+  sealCheck.style.transform = complete ? 'scale(1)' : 'scale(.6)';
+  sealIdle.style.opacity = complete ? 0 : 1;
+  sealFill.setAttribute('fill', complete ? 'rgba(15,190,121,0.95)' : 'rgba(15,190,121,0)');
+  sealRing.setAttribute('stroke', complete ? 'rgba(15,190,121,0.9)' : 'rgba(255,255,255,0.35)');
+  sealLabel.textContent = complete ? 'ข้อมูลครบถ้วน พร้อมยื่นสมัคร' : 'รอกรอกข้อมูลให้ครบ';
+
+  // mirror leader name into signature field
+  document.getElementById('signName').value = document.getElementById('leaderName').value;
+}
+
+document.addEventListener('input', (e)=>{
+  if(e.target.closest('main')) updateAll();
+});
+document.addEventListener('change', (e)=>{
+  if(e.target.closest('main')) updateAll();
+});
+
+document.getElementById('policy').addEventListener('input', (e)=>{
+  document.getElementById('policyCount').textContent = e.target.value.length;
+});
+
+updateAll();
+
+/* ---------------------------------------------------------
+   TOAST + WARNING HELPERS
+--------------------------------------------------------- */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2600);
+}
+function showWarn(msg){
+  const w = document.getElementById('warnBanner');
+  w.textContent = msg;
+  w.classList.add('show');
+  w.scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(()=> w.classList.remove('show'), 5000);
+}
+
+/* ---------------------------------------------------------
+   CSV EXPORT
+--------------------------------------------------------- */
+function csvEscape(val){
+  const s = (val ?? '').toString();
+  if(/[",\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+  return s;
+}
+
+function buildCsv(){
+  const rows = [];
+  rows.push(['หมวดหมู่','ตำแหน่ง','ลำดับ','ชื่อ-สกุล','รหัสนักศึกษา','ชั้นปี','เบอร์โทรศัพท์','GPA']);
+
+  rows.push([
+    'หัวหน้าพรรค','หัวหน้าพรรค','1',
+    document.getElementById('leaderName').value.trim(),
+    document.getElementById('leaderId').value.trim(),
+    document.getElementById('leaderYear').value,
+    document.getElementById('leaderPhone').value.trim(),
+    document.getElementById('leaderGpa').value.trim()
+  ]);
+
+  departments.forEach(dept=>{
+    getDeptRows(dept.id).map(rowData).forEach((r, i)=>{
+      if(!r.name && !r.id) return;
+      rows.push(['สมาชิกคณะกรรมการ', dept.title, i+1, r.name, r.id, r.year, '', '']);
+    });
+  });
+
+  rows.push([]);
+  rows.push(['ชื่อพรรค / สโลแกน', document.getElementById('partyName').value.trim()]);
+  rows.push([]);
+  rows.push(['แนวคิด / นโยบาย']);
+  rows.push([document.getElementById('policy').value.trim()]);
+  rows.push([]);
+  rows.push(['ผู้ลงนาม', document.getElementById('signName').value.trim(), 'วันที่ยื่นใบสมัคร', document.getElementById('signDate').value]);
+
+  return '\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\r\n');
+}
+
+function leaderRequiredOk(){
+  const leaderName = document.getElementById('leaderName').value.trim();
+  const leaderId = document.getElementById('leaderId').value.trim();
+  if(!leaderName || !leaderId){
+    showWarn('กรุณากรอกชื่อและรหัสนักศึกษาของหัวหน้าพรรคก่อนดำเนินการต่อ');
+    return false;
+  }
+  return true;
+}
+
+function safeFileName(){
+  const leaderName = document.getElementById('leaderName').value.trim();
+  return leaderName.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9]+/g,'_') || 'ผู้สมัคร';
+}
+
+function downloadCsvFile(){
+  const csv = buildCsv();
+  const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ใบสมัครกลุ่มB_${safeFileName()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  if(!leaderRequiredOk()) return;
+  downloadCsvFile();
+  showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว');
+});
+
+/* ---------------------------------------------------------
+   PDF SUMMARY (uses browser print -> Save as PDF)
+--------------------------------------------------------- */
+function populatePrintSummary(){
+  const leaderName = document.getElementById('leaderName').value.trim();
+  const leaderId = document.getElementById('leaderId').value.trim();
+  const leaderYear = document.getElementById('leaderYear').value;
+  const leaderPhone = document.getElementById('leaderPhone').value.trim();
+  const leaderGpa = document.getElementById('leaderGpa').value.trim();
+  const partyName = document.getElementById('partyName').value.trim();
+  const policy = document.getElementById('policy').value.trim();
+  const signDate = document.getElementById('signDate').value;
+
+  let html = `
+    <h1>ใบสมัครผู้นำนักศึกษา — คณะบริหารธุรกิจ วิทยาเขตอีอีซี</h1>
+    <div class="ps-meta">การเลือกตั้งคณะกรรมการนักศึกษา ประจำปีการศึกษา 2569 · กลุ่ม B ${partyName ? '· '+partyName : ''}</div>
+
+    <h2>ข้อมูลหัวหน้าพรรค</h2>
+    <table>
+      <tr><th>ชื่อ-สกุล</th><td>${leaderName || '-'}</td><th>รหัสนักศึกษา</th><td>${leaderId || '-'}</td></tr>
+      <tr><th>ชั้นปี</th><td>${leaderYear || '-'}</td><th>เบอร์โทรศัพท์</th><td>${leaderPhone || '-'}</td></tr>
+      <tr><th>GPA</th><td colspan="3">${leaderGpa || '-'}</td></tr>
+    </table>
+  `;
+
+  departments.forEach(dept=>{
+    const rows = getDeptRows(dept.id).map(rowData).filter(r=>r.name);
+    if(!rows.length) return;
+    html += `<h2>${dept.title} (${rows.length} คน)</h2><table><tr><th>#</th><th>ชื่อ-สกุล</th><th>รหัสนักศึกษา</th><th>ชั้นปี</th></tr>`;
+    rows.forEach((r,i)=>{ html += `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.id||'-'}</td><td>${r.year||'-'}</td></tr>`; });
+    html += `</table>`;
+  });
+
+  html += `<h2>แนวคิด / นโยบาย</h2><div class="ps-policy">${policy ? policy.replace(/</g,'&lt;') : '-'}</div>`;
+  html += `<div class="ps-sign">ลงชื่อ .......................................... หัวหน้าพรรคผู้สมัคร (${leaderName || '-'})<br>วันที่ยื่นใบสมัคร: ${signDate || '-'}</div>`;
+
+  document.getElementById('printSummary').innerHTML = html;
+}
+
+document.getElementById('pdfBtn').addEventListener('click', ()=>{
+  if(!leaderRequiredOk()) return;
+  populatePrintSummary();
+  showToast('เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ที่เปิดขึ้น');
+  setTimeout(()=> window.print(), 300);
+});
+
+/* ---------------------------------------------------------
+   EMAIL SUBMISSION (mailto — attachments must be added manually)
+--------------------------------------------------------- */
+document.getElementById('emailBtn').addEventListener('click', ()=>{
+  if(!leaderRequiredOk()) return;
+
+  const leaderName = document.getElementById('leaderName').value.trim();
+  const partyName = document.getElementById('partyName').value.trim();
+  const totalMembers = document.getElementById('totalCount').textContent;
+
+  const subject = `ใบสมัครผู้นำนักศึกษา กลุ่ม B - ${leaderName}${partyName ? ' ('+partyName+')' : ''}`;
+  const bodyLines = [
+    `เรียน คณะกรรมการจัดการเลือกตั้งคณะกรรมการนักศึกษา คณะบริหารธุรกิจ วิทยาเขตอีอีซี`,
+    ``,
+    `ทีมของข้าพเจ้าขอส่งใบสมัครผู้นำนักศึกษา ประจำปีการศึกษา 2569 กลุ่ม B ดังรายละเอียดในไฟล์แนบ`,
+    ``,
+    `หัวหน้าพรรค: ${leaderName}`,
+    partyName ? `ชื่อพรรค/สโลแกน: ${partyName}` : null,
+    `จำนวนสมาชิกที่กรอกทั้งหมด: ${totalMembers} คน`,
+    ``,
+    `**กรุณาแนบไฟล์ CSV และเอกสารสรุป PDF ที่ดาวน์โหลดไว้ ก่อนกดส่งอีเมลนี้**`,
+    ``,
+    `ขอบคุณครับ/ค่ะ`,
+  ].filter(l => l !== null).join('\n');
+
+  const mailto = `mailto:pim.eec.ccds@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+  window.location.href = mailto;
+  showToast('เปิดโปรแกรมอีเมล — อย่าลืมแนบไฟล์ CSV และ PDF ก่อนส่ง');
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(!confirm('ต้องการล้างข้อมูลที่กรอกทั้งหมดหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้')) return;
+  document.querySelectorAll('main input, main select, main textarea').forEach(el=>{
+    if(el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+    else el.value = '';
+  });
+  deptContainer.innerHTML = '';
+  departments.forEach(d => deptContainer.appendChild(buildDeptGroup(d)));
+  document.getElementById('policyCount').textContent = '0';
+  document.getElementById('printSummary').innerHTML = '';
+  updateAll();
+  showToast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
+});
+</script>
+</body>
+</html>
